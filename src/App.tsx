@@ -9,12 +9,16 @@ const MODES = [
   { id: 'bot_match', name: 'Offline Bot Match', desc: 'Tactical AI skirmish' },
 ];
 
+const WEAPONS_PREVIEW = [
+  'VX-47 Tactical', 'MK-18 Striker', 'Viper-9 SMG', 'Breacher-12',
+  'Longbow .338', 'Titan-249 LMG', 'P-19 Sidearm', 'Combat Karambit'
+];
+
 export default function App() {
   const [selected, setSelected] = useState('tdm');
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col">
-      {/* Header */}
       <header className="border-b border-white/10 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-lg bg-amber-500 flex items-center justify-center font-black text-black text-lg">
@@ -22,28 +26,24 @@ export default function App() {
           </div>
           <div>
             <h1 className="font-bold text-xl tracking-tight">LEFPS</h1>
-            <p className="text-[10px] text-slate-400 uppercase tracking-widest">LEGAME Pure Grok Remake</p>
+            <p className="text-[10px] text-slate-400 uppercase tracking-widest">LEGAME · Pure Grok Remake</p>
           </div>
         </div>
-        <div className="text-xs text-slate-500">
-          official-legame-fps.vercel.app
-        </div>
+        <div className="text-xs text-slate-500">official-legame-fps.vercel.app</div>
       </header>
 
-      {/* Hero */}
-      <main className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-3xl mx-auto">
+      <main className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-4xl mx-auto">
         <div className="mb-8">
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-3">
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-3">
             LEFPS is being rebuilt
           </h2>
-          <p className="text-slate-400 text-lg">
-            Pure Grok remake of the original Google AI Studio project.<br />
-            No Gemini. Full 3D tactical FPS with offline bots, LAN multiplayer, accounts & SMTP.
+          <p className="text-slate-400 text-base md:text-lg max-w-2xl mx-auto">
+            Pure Grok remake. No Gemini code. Firebase kept for Google login.<br />
+            Full 3D tactical FPS with offline bots, LAN, multiplayer, accounts & SMTP.
           </p>
         </div>
 
-        {/* Mode cards */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 w-full mb-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 w-full mb-8">
           {MODES.map((m) => (
             <button
               key={m.id}
@@ -60,32 +60,34 @@ export default function App() {
           ))}
         </div>
 
-        {/* Status */}
-        <div className="w-full max-w-md rounded-xl border border-white/10 bg-white/5 p-5 text-left space-y-3">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-400">GitHub</span>
-            <span className="text-emerald-400 font-medium">Connected</span>
+        <div className="w-full grid md:grid-cols-2 gap-4 mb-8">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-left">
+            <h3 className="text-sm font-semibold text-amber-400 mb-3">Weapons Restored</h3>
+            <div className="flex flex-wrap gap-2">
+              {WEAPONS_PREVIEW.map((w) => (
+                <span key={w} className="text-xs px-2 py-1 rounded bg-white/10 text-slate-300">{w}</span>
+              ))}
+            </div>
           </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-400">Vercel</span>
-            <span className="text-emerald-400 font-medium">Deploying</span>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-400">SMTP</span>
-            <span className="text-emerald-400 font-medium">Configured</span>
-          </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-400">Engine</span>
-            <span className="text-amber-400 font-medium">Restoring...</span>
-          </div>
-          <div className="pt-2 border-t border-white/10 text-xs text-slate-500">
-            Full source (3D engine, multiplayer, accounts, LAN) is being pushed in batches from the original LEGAME-GEMINI project.
+
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-left space-y-2">
+            <h3 className="text-sm font-semibold text-amber-400 mb-2">System Status</h3>
+            <div className="flex justify-between text-sm"><span className="text-slate-400">GitHub</span><span className="text-emerald-400">Connected</span></div>
+            <div className="flex justify-between text-sm"><span className="text-slate-400">Vercel</span><span className="text-emerald-400">Live</span></div>
+            <div className="flex justify-between text-sm"><span className="text-slate-400">SMTP</span><span className="text-emerald-400">Configured</span></div>
+            <div className="flex justify-between text-sm"><span className="text-slate-400">Firebase</span><span className="text-emerald-400">Kept (Google Login)</span></div>
+            <div className="flex justify-between text-sm"><span className="text-slate-400">Gemini</span><span className="text-red-400">Removed</span></div>
+            <div className="flex justify-between text-sm"><span className="text-slate-400">3D Engine</span><span className="text-amber-400">Restoring...</span></div>
           </div>
         </div>
+
+        <p className="text-xs text-slate-500 max-w-lg">
+          Full source (fpsEngine, multiplayer WS, LAN host, accounts, HUD, interfaces) continues to be restored in batches from the original cleaned LEGAME-GEMINI project.
+        </p>
       </main>
 
       <footer className="border-t border-white/10 py-4 text-center text-xs text-slate-600">
-        LEGAME · LEFPS · Pure Grok Remake · No Gemini
+        LEGAME · LEFPS · Pure Grok Remake · Firebase retained for Google Auth · No Gemini
       </footer>
     </div>
   );
