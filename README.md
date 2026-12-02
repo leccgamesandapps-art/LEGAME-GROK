@@ -2,6 +2,8 @@
 
 **Pure Grok remake** of the original Google AI Studio LEGAME-GEMINI project.
 
+**Official production URL:** https://official-legame-fps.vercel.app
+
 3D tactical first-person shooter featuring:
 - Offline bot matches
 - Local LAN / hotspot multiplayer
@@ -36,17 +38,14 @@ SMTP_USER=your-gmail@gmail.com
 SMTP_PASS=your_16_char_app_password
 SMTP_FROM=LEGAME <your-gmail@gmail.com>
 
-# App URL (set to your Vercel URL in production)
-APP_URL=http://localhost:3000
-
-# Firebase (if using cloud features)
-# Add your Firebase config as needed
+# Official production URL
+APP_URL=https://official-legame-fps.vercel.app
 ```
 
-## Deployment (Vercel)
+## Deployment
 
-This project is configured for Vercel.
-The production project name is **LEGAME-FPS**.
+- **GitHub**: https://github.com/leccgamesandapps-art/LEGAME-GROK
+- **Vercel Project**: legame-fps
+- **Official Domain**: https://official-legame-fps.vercel.app
 
-Original AI Studio source: https://github.com/LEDeveloper-web/LEGAME-GEMINI  
-Grok remake: https://github.com/leccgamesandapps-art/LEGAME-GROK
+Original AI Studio source: https://github.com/LEDeveloper-web/LEGAME-GEMINI
