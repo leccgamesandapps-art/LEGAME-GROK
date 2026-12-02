@@ -1,0 +1,6 @@
+{
+  "name": "LEFPS",
+  "description": "3D tactical first-person shooter with offline bot modes, local LAN/hotspot multiplayer, authoritative online servers, LEID accounts, friends, and global leaderboards. Pure Grok remake — no Gemini dependency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
